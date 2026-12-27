@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神経・生理心理学 適応型クイズ（全48問）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            accent: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* カスタムスクロールバーと微細なアニメーション */
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* タブのアクティブ表示 */
+    .nav-tab-active {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ヘッダー＆ナビゲーション -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
+            神
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-800 leading-tight">神経・生理心理学 対策クイズ</h1>
+            <p class="text-xs text-slate-500">第1〜11回 全48問・苦手度適応型</p>
+          </div>
+        </div>
+
+        <!-- 4画面ナビゲーションタブ -->
+        <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1 sm:pb-0" aria-label="メインナビゲーション">
+          <button type="button" data-tab="start" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
+            スタート
+          </button>
+          <button type="button" data-tab="quiz" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
+            クイズ実行
+          </button>
+          <button type="button" data-tab="analytics" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
+            分析・進捗
+          </button>
+          <button type="button" data-tab="list" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
+            問題一覧 (48)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 1. スタート（出題設定）画面 -->
+    <section id="view-start" class="fade-in space-y-6">
+      <!-- サマリーカード -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 mb-1">総問題数</p>
+          <p class="text-2xl sm:text-3xl font-bold text-slate-800" id="stat-total">48</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 mb-1">回答済み</p>
+          <p class="text-2xl sm:text-3xl font-bold text-indigo-600" id="stat-answered">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 mb-1">全体正答率</p>
+          <p class="text-2xl sm:text-3xl font-bold text-teal-600" id="stat-accuracy">--%</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 mb-1">要復習（苦手）</p>
+          <p class="text-2xl sm:text-3xl font-bold text-amber-600" id="stat-weak">0</p>
+        </div>
+      </div>
+
+      <!-- 出題設定カード -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">出題設定</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">苦手度に応じて出題確率が自動調整されます。まずは「12問（本番形式）」がおすすめです。</p>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- モード選択 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-3">① 出題モード</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mode-options">
+              <label class="relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/50 cursor-pointer transition">
+                <input type="radio" name="quiz-mode" value="adaptive" checked class="mt-1 accent-indigo-600">
+                <div>
+                  <span class="block text-sm font-bold text-slate-800">苦手優先（適応型）</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">苦手度が高い問題・マーク済み問題を重み付きで優先出題</span>
+                </div>
+              </label>
+              <label class="relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 cursor-pointer transition">
+                <input type="radio" name="quiz-mode" value="random" class="mt-1 accent-indigo-600">
+                <div>
+                  <span class="block text-sm font-bold text-slate-800">完全ランダム</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">対象範囲から全問題を均等な確率で抽出</span>
+                </div>
+              </label>
+              <label class="relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 cursor-pointer transition">
+                <input type="radio" name="quiz-mode" value="weak-only" class="mt-1 accent-indigo-600">
+                <div>
+                  <span class="block text-sm font-bold text-slate-800">苦手問題のみ集中</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">苦手度3以上、または手動で苦手マークした問題のみ出題</span>
+                </div>
+              </label>
+              <label class="relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 cursor-pointer transition">
+                <input type="radio" name="quiz-mode" value="unanswered" class="mt-1 accent-indigo-600">
+                <div>
+                  <span class="block text-sm font-bold text-slate-800">未回答・低習熟度優先</span>
+                  <span class="block text-xs text-slate-500 mt-0.5">まだ解いていない問題や正解回数が少ない問題を優先</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 出題数選択 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-3">② 1回の出題数</label>
+            <div class="flex flex-wrap gap-2" id="count-options">
+              <button type="button" data-count="5" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-slate-200 text-slate-700 hover:border-slate-300 transition">5問</button>
+              <button type="button" data-count="10" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-slate-200 text-slate-700 hover:border-slate-300 transition">10問</button>
+              <button type="button" data-count="12" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition">12問（本番形式）</button>
+              <button type="button" data-count="24" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-slate-200 text-slate-700 hover:border-slate-300 transition">24問</button>
+              <button type="button" data-count="48" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-slate-200 text-slate-700 hover:border-slate-300 transition">48問（全問）</button>
+            </div>
+          </div>
+
+          <!-- 範囲フィルタ -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="block text-sm font-bold text-slate-700">③ 出題範囲（第1〜11回）</label>
+              <div class="flex gap-2">
+                <button type="button" id="btn-select-all-lec" class="text-xs font-semibold text-indigo-600 hover:underline">すべて選択</button>
+                <span class="text-slate-300">|</span>
+                <button type="button" id="btn-clear-all-lec" class="text-xs font-semibold text-slate-500 hover:underline">解除</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2" id="lecture-checkboxes">
+              <!-- JSで第1〜11回のチェックボックスを生成 -->
+            </div>
+          </div>
+
+          <!-- オプション -->
+          <div class="flex flex-wrap gap-6 pt-2 border-t border-slate-100">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="opt-shuffle" checked class="w-4 h-4 rounded accent-indigo-600">
+              <span class="text-sm font-medium text-slate-700">選択肢をシャッフルする</span>
+            </label>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="opt-timer" class="w-4 h-4 rounded accent-teal-600">
+              <span class="text-sm font-medium text-slate-700">タイマーを表示（30分集中の目安）</span>
+            </label>
+          </div>
+
+          <!-- スタートボタン -->
+          <div class="pt-2">
+            <button type="button" id="btn-start-quiz" class="w-full sm:w-auto sm:min-w-[260px] px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white font-bold text-base shadow-md hover:shadow-lg transition transform active:scale-[0.99]">
+              クイズを開始する
+            </button>
+            <p id="start-error" class="text-xs text-rose-600 font-medium mt-2 hidden"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. クイズ実行画面 -->
+    <section id="view-quiz" class="hidden fade-in space-y-5">
+      <!-- クイズ実行中コンテンツ -->
+      <div id="quiz-active-panel" class="space-y-5">
+        <!-- 上部ステータスバー -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-slate-700" id="quiz-progress-text">Q 1 / 12</span>
+              <span id="quiz-lec-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">第1回</span>
+              <span id="quiz-weak-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">未回答</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="quiz-timer" class="hidden font-mono text-sm font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">00:00</span>
+              <button type="button" id="btn-quit-quiz" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded hover:bg-slate-100 transition">中断</button>
+            </div>
+          </div>
+          <!-- 進捗バー -->
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-teal-500 transition-all duration-300" style="width: 8%;"></div>
+          </div>
+        </div>
+
+        <!-- 問題カード -->
+        <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-start justify-between gap-3">
+            <h2 id="quiz-question-text" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed"></h2>
+          </div>
+
+          <!-- 4択ボタン一覧 -->
+          <div id="quiz-choices" class="space-y-3">
+            <!-- JSで生成 -->
+          </div>
+
+          <!-- 回答後フィードバック＆解説 -->
+          <div id="quiz-feedback" class="hidden rounded-xl p-4 sm:p-5 border space-y-3 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="feedback-icon" class="text-lg font-bold"></span>
+                <span id="feedback-title" class="text-sm sm:text-base font-bold"></span>
+              </div>
+              <button type="button" id="btn-toggle-mark" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5">
+                <span id="mark-icon">☆</span>
+                <span id="mark-text">苦手としてマーク</span>
+              </button>
+            </div>
+            <p id="feedback-explanation" class="text-sm text-slate-700 leading-relaxed"></p>
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400 hidden sm:inline">Enterキーでも次へ進めます</span>
+              <button type="button" id="btn-next-question" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                次の問題へ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-xs text-slate-400">キーボード操作対応：1〜4キーで選択 ／ Enterキーで次の問題へ</p>
+      </div>
+
+      <!-- 結果画面 -->
+      <div id="quiz-result-panel" class="hidden space-y-6 fade-in">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
+          <p class="text-xs font-bold text-indigo-600 tracking-wider uppercase">SESSION COMPLETE</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">お疲れさまでした！</h2>
+          <div class="inline-flex items-baseline gap-2 bg-slate-50 px-6 py-4 rounded-2xl border border-slate-200">
+            <span class="text-4xl sm:text-5xl font-bold text-teal-600" id="result-accuracy">0%</span>
+            <span class="text-sm font-medium text-slate-500" id="result-score">0 / 12 問正解</span>
+          </div>
+          <p id="result-time" class="text-xs text-slate-500 hidden"></p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" id="btn-retry-wrong" class="hidden px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition">
+              間違えた問題だけ再挑戦
+            </button>
+            <button type="button" id="btn-back-start" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+              設定画面に戻る
+            </button>
+          </div>
+        </div>
+
+        <!-- 間違えた問題一覧 -->
+        <div id="result-wrong-list-wrapper" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 bg-amber-50/60">
+            <h3 class="text-sm sm:text-base font-bold text-amber-800">今回間違えた問題（要復習）</h3>
+          </div>
+          <div id="result-wrong-list" class="divide-y divide-slate-100">
+            <!-- JSで生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 未開始時のプレースホルダ -->
+      <div id="quiz-empty-panel" class="hidden bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center space-y-4">
+        <p class="text-slate-600 text-sm sm:text-base">現在実行中のクイズはありません。</p>
+        <button type="button" id="btn-go-start" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+          スタート画面で設定する
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 分析・ダッシュボード画面 -->
+    <section id="view-analytics" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">回ごとの正答率・習熟度</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">苦手が残っている回をワンクリックで集中的に復習できます。</p>
+        </div>
+        <div id="analytics-list" class="divide-y divide-slate-100">
+          <!-- JSで第1〜11回のプログレスバー一覧を生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 問題一覧（48問管理）画面 -->
+    <section id="view-list" class="hidden fade-in space-y-5">
+      <!-- 検索・フィルタ・データ管理バー -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="list-search" placeholder="キーワードで検索（例：MMN, 扁桃体）" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+          <select id="list-filter-lec" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <option value="all">すべての回（第1〜11回）</option>
+          </select>
+          <select id="list-filter-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <option value="all">すべての状態</option>
+            <option value="weak">苦手（★3以上 or マーク）</option>
+            <option value="mastered">習得（苦手度0〜1・回答済）</option>
+            <option value="unanswered">未回答</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <span class="text-xs text-slate-500" id="list-count-info">48問を表示中</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-export-json" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+              JSONエクスポート
+            </button>
+            <label class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+              JSONインポート
+              <input type="file" id="input-import-json" accept="application/json" class="hidden">
+            </label>
+            <button type="button" id="btn-reset-all" class="px-3 py-1.5 rounded-lg border border-rose-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+              学習履歴をリセット
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 48問リスト -->
+      <div id="question-list-container" class="space-y-3">
+        <!-- JSで生成 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- カスタム確認モーダル（alert/confirm代替） -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4 fade-in">
+      <h3 id="modal-title" class="text-base font-bold text-slate-800">確認</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">キャンセル</button>
+        <button type="button" id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-lg transition"></div>
+
+  <script>
+    // =========================================================
+    // 1. 内蔵データ：全48問（正解は常に choices[0] に配置し、出題時にシャッフル）
+    // =========================================================
+    const QUESTIONS = [
+      {
+        id: 1, lecture: 1,
+        question: "神経系の分類と心理学の研究対象について、最も適切な記述はどれか。",
+        choices: [
+          "中枢神経系は脳と脊髄からなり、末梢神経系は自律神経系と体性神経系に分かれる。",
+          "中枢神経系は脳のみを指し、脊髄は末梢神経系の体性神経系に分類される。",
+          "末梢神経系は交感神経系と中枢神経系に分かれ、自律神経系は脳幹に含まれる。",
+          "心理学の研究対象は主観と行動の2つのみで、生理反応は医学のみが扱う。"
+        ],
+        explanation: "心理学は「行動・主観・生理」の3つを研究対象とします。神経系は中枢神経系（脳・脊髄）と末梢神経系（自律神経系・体性神経系）に大別されます。"
+      },
+      {
+        id: 2, lecture: 2,
+        question: "右利きの人の多くにおいて、左半球のブローカ野（BA44, 45）を損傷した場合の特徴として最も適切なものはどれか。",
+        choices: [
+          "単語レベルの理解は比較的良好だが、発話量が減り統語に障害が生じる。",
+          "発話は比較的流暢であるが、言葉の意味理解が著しく障害される。",
+          "視覚処理の中枢が失われ、形や色・動きの認識ができなくなる。",
+          "身体のバランス保持ができなくなり、運動学習が著しく低下する。"
+        ],
+        explanation: "ブローカ野（BA44, 45）は運動性言語野です。損傷すると運動性失語（ブローカ失語）となり、単語理解は比較的保たれますが非流暢な発話や統語障害が生じます。発話が流暢で理解障害が目立つのはウェルニッケ失語です。"
+      },
+      {
+        id: 3, lecture: 3,
+        question: "神経細胞（ニューロン）の構造と情報伝達の説明として、最も適切なものはどれか。",
+        choices: [
+          "軸索を覆うミエリン鞘により電気信号がランヴィエ絞輪を跳ぶように伝わる。",
+          "樹状突起は神経伝達物質を放出し、次の神経細胞へ情報を送り出す部位である。",
+          "シナプス間隙の内部では、電気信号がそのまま化学物質を介さずに直接伝わる。",
+          "灰白質は主に神経線維（軸索）の束が集まっている白っぽい領域を指す。"
+        ],
+        explanation: "ミエリン鞘（髄鞘）は絶縁体として働き、ランヴィエ絞輪を跳ぶように伝わる「跳躍伝導」で伝達速度を高めます。灰白質は神経細胞体、白質は神経線維が多い領域です。"
+      },
+      {
+        id: 4, lecture: 4,
+        question: "脳波（EEG）の記録で50 Hzの波形をエイリアシングを起こさずに捉えたい場合、サンプリング周波数の説明として最も適切なものはどれか。",
+        choices: [
+          "理論上は100 Hz以上が必要だが、実際には波の途中ばかり捉える恐れがある。",
+          "記録したい周波数と同じ50 Hzでサンプリングすれば、常に完璧に再現できる。",
+          "サンプリング周波数は低いほど本来の波形が綺麗に再現され、データ量も増える。",
+          "25 Hz以下でサンプリングすると、高周波ノイズが自動的に消去され再現精度が上がる。"
+        ],
+        explanation: "エイリアシングを防ぐには理論上、対象周波数の2倍（50 Hzなら100 Hz）以上が必要です。ただし実際にはちょうど2倍だと波の途中（0付近）ばかり記録する恐れがあるため、さらに高い周波数を用います。"
+      },
+      {
+        id: 5, lecture: 5,
+        question: "ERPとfMRIの同時記録（Sadeh et al., 2010）で、顔選択的なN170（160 ms付近）の反応と強く相関した脳領域はどれか。",
+        choices: [
+          "紡錘状回（FFA）と上側頭溝（STS）",
+          "一次運動野と一次体性感覚野",
+          "海馬と扁桃体",
+          "小脳と延髄"
+        ],
+        explanation: "顔に対するN170の反応（特に160 ms付近）は、顔選択的な血流反応を示す紡錘状回（FFA: r=0.78）と上側頭溝（STS: r=0.93）と強く相関しました。112 ms付近ではOFAとの相関が見られました。"
+      },
+      {
+        id: 6, lecture: 6,
+        question: "脳機能画像法・計測手法の特徴として、最も適切なものはどれか。",
+        choices: [
+          "fMRIは深部まで空間分解能が高いが、時間分解能が低く激しい騒音が生じる。",
+          "EEGは空間分解能が極めて高いが、時間分解能が秒単位で低く侵襲的である。",
+          "NIRSは脳の深部（海馬や扁桃体）まで正確に測れるが、体動に非常に弱い。",
+          "PETは非侵襲的で被ばくがなく、日常の自然な場面で繰り返し手軽に測定できる。"
+        ],
+        explanation: "fMRIはBOLD信号を用い、深部まで高い空間分解能を持ちますが、血流変化は遅く時間分解能は低めです。またMRI装置特有の激しい騒音や高額な導入・維持コストが弱みです。"
+      },
+      {
+        id: 7, lecture: 7,
+        question: "自律神経系の生理指標とその特徴の組み合わせとして、最も適切なものはどれか。",
+        choices: [
+          "皮膚電気活動（EDA）は交感神経のみが支配する汗腺の活動を反映する。",
+          "皮膚電気活動（EDA）は主に副交感神経の活動によって発汗が増えることを利用する。",
+          "心臓は交感神経のみの単独支配であり、副交感神経の影響は受けない。",
+          "心電図（ECG）の振幅は脳波（数十μV）よりも桁違いに小さく記録が難しい。"
+        ],
+        explanation: "ほとんどの臓器は交感・副交感の二重支配ですが、汗腺は交感神経のみの単独支配です。そのため皮膚電気活動（EDA）は交感神経系の純粋な指標となります。"
+      },
+      {
+        id: 8, lecture: 8,
+        question: "両側側頭葉内側（海馬など）を切除した患者H.M.の研究から明らかになったこととして、最も適切なものはどれか。",
+        choices: [
+          "新しい出来事の保持は困難になったが、昔の記憶や知能・技能習得は保たれた。",
+          "新しい出来事も昔の記憶も完全に失われ、鏡映描写などの運動技能も上達しなかった。",
+          "昔の記憶だけがすべて失われたが、新しい出来事を覚える能力は正常に保たれた。",
+          "言語理解や知能が著しく低下したため、日常的な会話が不可能になった。"
+        ],
+        explanation: "H.M.は前向性健忘（新しい宣言的記憶を作れない）を示しましたが、知能・性格・手術前の古い記憶・手続き記憶（鏡映描写の上達など）は保たれていました。"
+      },
+      {
+        id: 9, lecture: 9,
+        question: "MMNが単なる神経の「順応」ではなく「記憶との照合」を反映しているとする根拠として、不適切なものはどれか。",
+        choices: [
+          "10種類の音がランダムに鳴る並びのほうが、標準音反復中より500 Hzへの反応が大きかった。",
+          "下がり続けるシェパード音の中で、直前と同じ音が繰り返されただけでMMNが出た。",
+          "速く規則的に並んだ音から、ときどき1つ音を抜いた（無音にした）ときにMMNが出た。",
+          "標準音（550 Hz）が繰り返される中にまれに500 Hzが混ざると、同じ500 Hzでも反応が大きかった。"
+        ],
+        explanation: "Jacobsen & Schröger (2001)では、10種類がランダムな並びよりも標準音（550 Hz）反復中の500 Hzの方が大きな反応が出ました。これは「いつもの音」という記憶との照合による上乗せを示しています。"
+      },
+      {
+        id: 10, lecture: 10,
+        question: "睡眠ポリグラフと睡眠段階の特徴について、最も適切なものはどれか。",
+        choices: [
+          "日中の仮眠は、徐波睡眠に入る前の段階2まで（10〜15分程度）で起きるとよい。",
+          "日中の仮眠は5分以内が最も効果的で、段階2に入ると強い睡眠慣性が残る。",
+          "レム睡眠中は骨格筋の緊張が一晩で最も高くなり、脳波はデルタ波が50%以上になる。",
+          "深いノンレム睡眠（徐波睡眠）は明け方に多く、レム睡眠は寝入りばなに最も長い。"
+        ],
+        explanation: "段階1（5分以内）だけでは効果が乏しく、徐波睡眠に入ると起床後にぼんやり（睡眠慣性）が残るため、段階2まで（10〜15分程度）の仮眠が適切です。"
+      },
+      {
+        id: 11, lecture: 10,
+        question: "日本の警察が捜査で用いる隠匿情報検査（CIT）の説明として、最も適切なものはどれか。",
+        choices: [
+          "すべて「いいえ」と答えても実施でき、裁決項目への反応から記憶の有無を調べる。",
+          "被検査者の「嘘をついている」という罪悪感や動揺そのものを直接測定して有罪を断定する。",
+          "正解項目では交感神経の活動が抑制されるため、皮膚電気反応は小さく、心拍は上がる。",
+          "反応が出た場合は事件の犯人であることの決定的な証拠となり、無実の人が反応することはない。"
+        ],
+        explanation: "CITの本質は「嘘」ではなく「記憶」の検出です。すべて「いいえ」で答えても成立し、犯人にとって意味のある裁決項目への定位反応（SCR↑・呼吸抑制・脈波↓・心拍↓）を確認します。"
+      },
+      {
+        id: 12, lecture: 11,
+        question: "相貌失認とカプグラ症候群の比較を通じ、損傷研究の論理（二重乖離）で導かれる結論として最も適切なものはどれか。",
+        choices: [
+          "誰の顔か分かる経路と親しみを感じる経路は、脳の中で別の仕組みである。",
+          "相貌失認では誰の顔か分からないが、皮膚電気反応もまったく出ない。",
+          "カプグラ症候群では誰の顔か答えられないが、家族を見ると強い親しみの反応が出る。",
+          "顔の認識は視覚野から単一の経路を通って処理されるため、部分的な障害は起きない。"
+        ],
+        explanation: "相貌失認（意識的認識×／自律神経反応○）とカプグラ症候群（意識的認識○／自律神経反応×）の鏡のような対比（二重乖離）により、2つが別の神経経路に支えられていることが示されます。"
+      },
+      {
+        id: 13, lecture: 1,
+        question: "自然会話中の相手の単語に対する脳波（ERP）を計測したIshii et al. (2025)において、各成分の対応として適切なものはどれか。",
+        choices: [
+          "N1・P2は初期の注意資源配分、N400は意味処理、LPPは持続的注意を反映する。",
+          "N1・P2は意味処理、N400は持続的注意、LPPは初期の注意資源配分を反映する。",
+          "N1・P2は運動準備、N400は視覚的な顔認識、LPPは睡眠段階の移行を反映する。",
+          "N1・P2・N400・LPPはすべて発話の終了後ではなく、発話開始の1秒前に出現する。"
+        ],
+        explanation: "会話中の単語開始を基準とした解析では、N1・P2は単語への初期の注意資源配分、N400は意味処理、LPP（Late Positive Potential）は持続的注意を反映すると整理されています。"
+      },
+      {
+        id: 14, lecture: 2,
+        question: "間脳および脳幹の各部位と働きの組み合わせとして、最も適切なものはどれか。",
+        choices: [
+          "視床は嗅覚以外の感覚を中継し、中脳の黒質細胞減少はパーキンソン病の原因となる。",
+          "視床はすべての感覚を例外なく中継し、嗅覚は視床下部を経由せずに後頭葉へ送られる。",
+          "視床下部は随意運動の調整や言語理解を担い、体温や摂食などの恒常性維持には関与しない。",
+          "延髄は大脳と小脳の中継地点にとどまり、呼吸や心拍などの生命維持機能は担わない。"
+        ],
+        explanation: "視床は嗅覚を除く感覚情報を大脳皮質へ中継します（嗅覚は扁桃体・海馬へ直接送られます）。また中脳の黒質から線条体へのドーパミン細胞減少はパーキンソン病の原因です。"
+      },
+      {
+        id: 15, lecture: 3,
+        question: "Menon & D'Esposito (2022) に示される大規模脳ネットワークとその働きの組み合わせとして、最も適切なものはどれか。",
+        choices: [
+          "デフォルトモードネットワーク（DMN）は、自分のことや過去を思い出すときに働く。",
+          "デフォルトモードネットワーク（DMN）は、予想外の刺激に思わず注意を向けるときに働く。",
+          "顕著性ネットワーク（SN）は、安静時に自分の過去の出来事を回想するときに主に働く。",
+          "腹側注意ネットワーク（VAN）は、自分が意識的に特定の対象へ注意を向け続けるときに働く。"
+        ],
+        explanation: "DMNは自己参照や過去の記憶の想起に関わります。予想外の刺激に反応するのは腹側注意ネットワーク（VAN）、意識的に注意を向けるのは背側注意ネットワーク（DAN）、切り替えは顕著性ネットワーク（SN）です。"
+      },
+      {
+        id: 16, lecture: 4,
+        question: "頭皮上脳波（EEG）の計測原理や分析方法について、最も適切なものはどれか。",
+        choices: [
+          "主に大脳皮質における多数の神経細胞の同期したシナプス後電位を反映している。",
+          "単一の神経細胞で生じる活動電位のスパイクを頭皮から直接1つずつ記録したものである。",
+          "脳波の電圧は乾電池（1.5V）とほぼ同じ大きさであるため、増幅器（アンプ）は不要である。",
+          "頭皮と電極の間に髪の毛があると電気伝導率が上がるため、ジェルを塗る必要はない。"
+        ],
+        explanation: "頭皮上で計測できる脳波（数十μV）は、多数の神経細胞の樹状突起で時間的に揃って（同期して）生じるシナプス後電位の総和です。微弱なためアンプで1万〜10万倍に増幅します。"
+      },
+      {
+        id: 17, lecture: 5,
+        question: "Holroyd et al. (2004) の風船課題（獲得条件：0¢ / +2.5¢ / +5¢、損失条件：-5¢ / -2.5¢ / 0¢）で示されたERPの特徴はどれか。",
+        choices: [
+          "絶対金額ではなく、その状況の中で相対的に良いか悪いかによって反応が決まった。",
+          "損失条件の0¢よりも獲得条件の0¢の方が、常に良い結果として処理された。",
+          "絶対金額の大小だけでERPが決まるため、獲得条件と損失条件の文脈は無関係だった。",
+          "+2.5¢と-2.5¢では金額の符号が異なるため、波形は完全に逆向きになった。"
+        ],
+        explanation: "同じ0¢でも獲得条件では「一番悪い結果」、損失条件では「一番良い結果」になります。脳は結果の良し悪しを絶対値ではなく、文脈に応じた相対値として評価します。"
+      },
+      {
+        id: 18, lecture: 6,
+        question: "特定の脳領域とある認知機能の「因果関係」を検証できる手法と、Kosslyn et al. (1999)の実験結果の組み合わせとして適切なものはどれか。",
+        choices: [
+          "TMS／一次視覚野への刺激によって、視覚イメージ課題の反応時間が延長した。",
+          "fMRI／一次視覚野への刺激によって、視覚イメージ課題の反応時間が短縮した。",
+          "NIRS／頭蓋内に電極を埋め込むことで、脳深部の記憶処理との因果関係を特定した。",
+          "MEG／放射性トレーサーを用いることで、一次視覚野の血流反応を直接停止させた。"
+        ],
+        explanation: "経頭蓋磁気刺激法（TMS）は磁場で脳内に電流を流し特定領域の活動に影響を与えるため、因果関係を検証できます。Kosslyn et al. (1999)では一次視覚野へのTMSで視覚イメージ課題の反応時間が延びました。"
+      },
+      {
+        id: 19, lecture: 7,
+        question: "自律神経系反応の解釈や研究知見について、最も適切なものはどれか。",
+        choices: [
+          "単一の生理反応は多様な状態から生じるため、条件比較や行動・主観報告と併せて解釈する。",
+          "心拍数が上昇していれば、運動やカフェインの影響に関係なく常に「緊張」と断定できる。",
+          "自律神経反応と感情カテゴリーは完全に一対一で対応しており、研究者の間で完全に決着している。",
+          "ブラインドデート研究では、笑顔や視線の模倣が「相手に惹かれた」ことを最も強く予測した。"
+        ],
+        explanation: "生理反応と心理状態は一対一ではありません（Cacioppo & Tassinary, 1990）。そのため条件統制・複数指標・主観や行動との併用が不可欠です。"
+      },
+      {
+        id: 20, lecture: 8,
+        question: "感情の神経機構に関する研究結果として、最も適切なものはどれか。",
+        choices: [
+          "ドーパミンを減らしても甘い味への「好き」は残るため、「欲しい」への関与が示唆される。",
+          "ドーパミンは快楽そのものを作り出す唯一の物質であり、欠乏すると甘い味を嫌うようになる。",
+          "扁桃体は恐怖のみを処理する専用の中枢であり、快刺激や二酸化炭素によるパニックには関与しない。",
+          "不快な写真を肯定的に捉え直すと（認知再構成）、前頭前野の活動は減り扁桃体の活動が増える。"
+        ],
+        explanation: "Berridge & Robinsonの研究では、ドーパミンを最大99%減らしても甘い味への「好き」反応は残ったことから、ドーパミンは「好き（快さ）」ではなく「欲しい（動機づけ）」に関わると考えられます。"
+      },
+      {
+        id: 21, lecture: 8,
+        question: "睡眠と記憶の定着、およびフラッシュバルブ記憶に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "衝撃的な出来事の記憶では、内容の一貫性が低下しても正確だという確信は高いまま続く。",
+          "フラッシュバルブ記憶は時間がたっても細部の一貫性がまったく低下せず、極めて正確である。",
+          "眠った後の記憶は、6か月後には大脳皮質（内側前頭前野）ではなく海馬にのみ固定される。",
+          "運動の技能は昼間起きている間に大きく伸びるが、一晩眠ると逆に成績が低下する。"
+        ],
+        explanation: "Talarico & Rubin (2003)では、テロの記憶も日常の記憶と同様に細部の一貫性は低下しましたが、テロの記憶だけ鮮明さや確信が高いまま維持されました。"
+      },
+      {
+        id: 22, lecture: 9,
+        question: "社会的認知や共感に関する神経科学的研究の結果として、最も適切なものはどれか。",
+        choices: [
+          "ずるい相手が痛むときは男性で前部島の反応がほぼ消え、側坐核が仕返し心と相関した。",
+          "他人の痛みを見るときは、自分の痛みのときと同様に一次体性感覚野が最も強く活動する。",
+          "恋人が痛みを受ける場面でも、相手の顔や表情が見えず合図だけでは共感の脳活動は起きない。",
+          "前部島と前帯状皮質は自分の痛みには反応するが、他人の痛みへの共感ではほとんど働かない。"
+        ],
+        explanation: "Singer et al. (2006)では、公正な相手には男女とも共感反応が出た一方、ずるい相手に対しては男性で前部島の反応がほぼ消え、報酬系（側坐核）の活動が仕返ししたい気持ちと相関しました。"
+      },
+      {
+        id: 23, lecture: 10,
+        question: "睡眠不足や体内時計（概日リズム）に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "6時間睡眠が14日続くと見落としは増え続けるが、眠気の自覚は途中からほぼ横ばいになる。",
+          "6時間睡眠を2週間続けると、注意課題の成績も眠気の自覚も徐々に回復していく。",
+          "時計のない地下室で過ごすと、ヒトの体内時計の周期は約22時間となり毎日少しずつ早まる。",
+          "居眠り運転事故が明け方に多いのは、早朝3〜5時の交通量が1日で最も多いためである。"
+        ],
+        explanation: "Van Dongen et al. (2003)では、4時間・6時間睡眠の継続で注意課題の見落としは徹夜1〜2晩並みに増えますが、本人の眠気は途中で頭打ち（横ばい）になり自覚しにくいことが示されました。"
+      },
+      {
+        id: 24, lecture: 11,
+        question: "高次脳機能障害の症例やリハビリ研究に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "右に10度ずれるプリズム眼鏡での短時間練習は、外した後も2時間ほど左無視を軽減した。",
+          "左側から炎が出ている家と燃えていない家を見せると、患者P.S.は炎が出ている家を好んで選んだ。",
+          "プリズム眼鏡の効果は眼鏡をかけている間だけであり、外した瞬間に元の右偏りに戻る。",
+          "フィニアス・ゲージは前頭葉損傷後に言語・知能が著しく低下したが、人柄や責任感は保たれた。"
+        ],
+        explanation: "Rossetti et al. (1998)では、右へ10度ずれるプリズム眼鏡で的を50回指さす短時間の適応訓練により、眼鏡を外した直後および2時間後にも左半側空間無視の改善が維持されました。"
+      },
+      {
+        id: 25, lecture: 1,
+        question: "夫婦の自然会話から満足度を予測した研究（Ishii et al., 2025）において、「二人とも満足した会話」の特徴として適切なものはどれか。",
+        choices: [
+          "女性の発話時間が長く、男性のP2振幅が大きく、アイコンタクトは多いが時間は短い。",
+          "男性の発話時間が長く、女性のP2振幅が大きく、アイコンタクトは少なく時間は長い。",
+          "男女の発話時間が完全に等しく、アイコンタクトが一度もない会話が最も満足度が高かった。",
+          "発話の交替潜時が大きくずれているほど、二人の満足度は高くなった。"
+        ],
+        explanation: "予測モデルでは「女性がたくさん話す」「男性が注意を払って聴く（P2振幅）」「二人の間が合っている（交替潜時の対称性）」「アイコンタクトが多いが時間は短い」が特徴として示されました。"
+      },
+      {
+        id: 26, lecture: 2,
+        question: "運動野・体性感覚野と脳機能局在論の歴史に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "体性感覚野は中心溝の後ろ側に分布し、触2点閾が小さい指先や唇は広い面積を占める。",
+          "運動野は中心溝の後ろ側、体性感覚野は中心溝の前側に帯状に分布している。",
+          "背中やふくらはぎなど触2点閾が大きい部位ほど、ホムンクルス上では大きな面積を占める。",
+          "ガルの骨相学は頭蓋骨の形状と心の機能の関係を実証したため、現在も診断法として広く使われる。"
+        ],
+        explanation: "中心溝の前側が運動野、後ろ側が体性感覚野です。触2点閾が小さく感度が高い指先や唇などは、ペンフィールドのホムンクルスで広い面積が割り当てられています。"
+      },
+      {
+        id: 27, lecture: 3,
+        question: "脊髄・体性神経系・自律神経系の構造と経路に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "運動神経（遠心性）の多くは延髄の錐体交叉で交叉し、脊髄はL1〜L2付近で終わる。",
+          "感覚神経は遠心性神経と呼ばれ、中枢神経系から骨格筋へ運動指令を伝える。",
+          "脊髄本体は尾骨の最下部までびっしり詰まっており、馬尾と呼ばれる神経の束は存在しない。",
+          "交感神経が優位になると、瞳孔縮小・心拍数低下・胃の消化活動の促進が起こる。"
+        ],
+        explanation: "随意運動の経路（運動神経＝遠心性）の多くは延髄の錐体交叉で左右が入れ替わります。また成人の脊髄は腰椎L1〜L2付近（脊髄円錐）で終わり、その下は馬尾となります。"
+      },
+      {
+        id: 28, lecture: 4,
+        question: "脳波の周波数帯域と周波数解析に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "低い順にデルタ（0.5〜4）、シータ（4〜8）、アルファ（8〜13）、ベータ（13〜30）、ガンマ（30 Hz以上）である。",
+          "アルファ波（8〜13 Hz）は目を開けて集中しているときに最も増加し、閉眼すると消失する。",
+          "デルタ波（0.5〜4 Hz）は30 Hz以上の最も速い波で、覚醒時の緊張状態を代表する。",
+          "フーリエ変換は、時間領域の波形を刺激開始時点に合わせて加算平均する処理のことである。"
+        ],
+        explanation: "脳波は周波数の低い順に δ(0.5–4) → θ(4–8) → α(8–13) → β(13–30) → γ(30Hz以上) です。安静閉眼時には後頭部でα波が増加します。"
+      },
+      {
+        id: 29, lecture: 5,
+        question: "ERPの応用や生体反応を基準点とした電位（第5〜6回）に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "心電図のR波を基準点として脳波を加算平均すると、心拍誘発電位（HEP）が得られる。",
+          "ERPは外部からの物理的な光や音しか基準点にできず、眼球停留や心拍は基準にできない。",
+          "N170は第二言語の意味処理を反映し、習熟度が低い人ほど頂点潜時が早くなる。",
+          "視線が素早く移動するサッカードの最中は、眼球停留中よりも視覚情報が最も鮮明に取り込まれる。"
+        ],
+        explanation: "外部刺激だけでなく、眼球の停留時点を基準とするEFRPや、心電図のR波を基準とするHEP（心拍誘発電位）のように生体反応を基準点にして加算平均することも可能です。"
+      },
+      {
+        id: 30, lecture: 6,
+        question: "脳機能画像法の原理や実験統制（第6〜7回）に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "NIRSで額の頭皮を圧迫すると信号が減衰したため、頭皮血流の混入が問題となる。",
+          "酸化ヘモグロビンと脱酸化ヘモグロビンは光の吸収特性が完全に同じであるため、NIRSでは区別できない。",
+          "恐怖顔と中性顔の比較実験では、反応に使う手は全参加者で必ず同じ側に固定すべきである。",
+          "MRIの騒音は条件間で異なる影響を与えるため、fMRIでは聴覚野以外の比較は不可能である。"
+        ],
+        explanation: "Takahashi et al. (2011)は、額の頭皮を圧迫して皮膚血流を抑えるとNIRSの信号が大幅に減衰することを示し、頭皮血流の混入が大きな課題であることを明らかにしました。"
+      },
+      {
+        id: 31, lecture: 7,
+        question: "心電図のR-R間隔が800 msのときの瞬時心拍数と、EDAの指標（SCL・SCR）の組み合わせとして最も適切なものはどれか。",
+        choices: [
+          "瞬時心拍数は75拍/分、SCRが一過性の山で、SCLがゆっくり変化する土台である。",
+          "瞬時心拍数は80拍/分、SCLが一過性の山で、SCRがゆっくり変化する土台である。",
+          "瞬時心拍数は48拍/分、SCRが一過性の山で、SCLがゆっくり変化する土台である。",
+          "瞬時心拍数は75拍/分、どちらも汗腺ではなく心筋の電気活動を直接反映する。"
+        ],
+        explanation: "瞬時心拍数＝60 ÷ 0.8（秒）＝75拍/分です。EDAでは、ゆっくり変化するベースライン（全般的な覚醒水準）をSCL、刺激の1〜3秒後に出る一過性の山をSCRと呼びます。"
+      },
+      {
+        id: 32, lecture: 8,
+        question: "恐怖と扁桃体に関する実験・症例（第8〜9回補足）の記述として、最も適切なものはどれか。",
+        choices: [
+          "33 msの怖い顔に気づかなかった参加者でも、扁桃体は笑顔より強く反応していた。",
+          "両側扁桃体を損傷した患者SMは、ヘビを怖がらなかったが二酸化炭素を吸っても一切恐怖を感じなかった。",
+          "恐怖条件づけが成立した後であれば、扁桃体を損傷しても学習済みのすくみ反応は消えない。",
+          "メタ分析では、怒り・恐怖・喜びなど感情ごとに完全に独立した脳部位が存在することが確認された。"
+        ],
+        explanation: "Whalen et al. (1998)では、直後の中性顔でマスクされ「見ていない」と報告された33 msの怖い顔でも扁桃体が反応しました。なお患者SMはCO2吸入では強い恐怖・パニックを経験しています。"
+      },
+      {
+        id: 33, lecture: 9,
+        question: "日本語話者のL/R聞き分け研究（Zhang et al., 2005; Chang et al., 2017, 2021）として、最も適切なものはどれか。",
+        choices: [
+          "訓練では音のことを知らせず正答率とMMNが伸びたが、向上は一部の未訓練語に限られた。",
+          "英語の/ra/-/la/に対するMMFは、日本語話者のほうがアメリカ人より有意に大きかった。",
+          "ニューロフィードバック訓練では、被験者に「今LとRの音を学習しています」と明確に教示した。",
+          "訓練後の効果は訓練に使ったlight/rightのみに限定され、他の単語には一切波及しなかった。"
+        ],
+        explanation: "Chang et al. (2017)では参加者に学習内容を知らされず「緑の円を大きくする」よう集中させましたが、訓練群のみで正答率・MMNが向上しました。一部の未訓練語でも伸びましたが全単語への般化は難しい結果でした。"
+      },
+      {
+        id: 34, lecture: 10,
+        question: "模擬窃盗実験（小川ら, 2013）で「知っている人66名中57名」を記憶あり、「知らない人55名中52名」を記憶なしと判定した（保留31名は除外）。感度と特異度について適切なものはどれか。",
+        choices: [
+          "感度は約86%、特異度は約95%であり、特異度が低いと無実の人を疑う誤判定が増える。",
+          "感度は約95%、特異度は約86%であり、感度が低いと無実の人を疑う誤判定が増える。",
+          "感度とは「知らない人を記憶なしと判定した割合」で、特異度とは「知っている人を記憶ありと判定した割合」である。",
+          "実際の捜査では、はっきりしない反応であっても保留せず必ず「記憶あり」と判定すべきである。"
+        ],
+        explanation: "感度＝57÷66≒86%（知っている人を当てる率）、特異度＝52÷55≒95%（知らない人を記憶なしと正しく判定する率）です。特異度が低いと無実の人を疑ってしまいます。"
+      },
+      {
+        id: 35, lecture: 11,
+        question: "高次脳機能障害の診断基準・主要症状・評価検査に関する記述として、不適切なものはどれか。",
+        choices: [
+          "遂行機能障害にはCATとBITが、注意障害にはBADSが代表的な検査として用いられる。",
+          "記憶障害の評価検査としては、WMS-R（ウェクスラー記憶検査）やRBMTが代表例である。",
+          "狭い意味の診断基準では、生まれつきの病気や発達障害・進行性の病気は含めない。",
+          "記憶障害では、前向性健忘と逆向性健忘に加えて作話や失見当識が見られることがある。"
+        ],
+        explanation: "検査の組み合わせが逆です。CAT（標準注意検査法）とBIT（行動性無視検査）は「注意障害・半側空間無視」、BADSは「遂行機能障害」の代表的な検査です。"
+      },
+      {
+        id: 36, lecture: 11,
+        question: "半側空間無視・左同名半盲・病態失認の区別として、最も適切なものはどれか。",
+        choices: [
+          "半側空間無視は頭や目を動かせても左側を見落とし、想像上の空間でも左側が抜ける。",
+          "左同名半盲では頭や目を自由に動かしても、絶対に左側の対象を見ることができない。",
+          "病態失認の患者は、自分のまひや無視の症状を正しく自覚して積極的にリハビリを希望する。",
+          "半側空間無視は左半球の損傷によって左側の空間が見落とされる症状が最も多い。"
+        ],
+        explanation: "半側空間無視は主に右半球（特に頭頂葉）損傷で生じ、視野欠損（同名半盲）とは異なり目を動かしても気づけません。またミラノ広場の実験のように想像上の空間でも左側が抜けます。"
+      },
+      {
+        id: 37, lecture: 2,
+        question: "大脳皮質の4葉を分ける溝と、脳の切断面・解剖学的方向の説明として最も適切なものはどれか。",
+        choices: [
+          "前頭葉と頭頂葉を分ける溝は中心溝で、脳を左右に分ける切断面は矢状断である。",
+          "側頭葉と前頭葉を分ける溝は頭頂後頭溝で、脳を前後に分ける切断面は水平断である。",
+          "解剖学的方向において、四足歩行の動物を基準としたとき背中側を腹側（ventral）と呼ぶ。",
+          "脳を上下に分ける切断面は冠状断であり、正面から見た切断面は矢状断と呼ばれる。"
+        ],
+        explanation: "中心溝が前頭葉と頭頂葉、外側溝が側頭葉、頭頂後頭溝が頭頂葉と後頭葉の境界です。左右に分ける面が矢状断、前後が冠状断、上下が水平断です。"
+      },
+      {
+        id: 38, lecture: 3,
+        question: "顔の筋肉と表情の数値化（筋電図）の対応として、最も適切な組み合わせはどれか。",
+        choices: [
+          "眼輪筋は真の笑顔（デュシェンヌ・スマイル）の特徴に関わる筋である。",
+          "大頬骨筋は眉をひそめるときに強く収縮し、ネガティブ表情の指標として測られる。",
+          "皺眉筋は口角を引き上げて笑顔をつくるときに収縮し、ポジティブ表情の指標になる。",
+          "眼輪筋は怒りや悲しみの表情のみを反映し、笑顔のときには一切活動しない。"
+        ],
+        explanation: "大頬骨筋は笑顔（ポジティブ）、皺眉筋は眉をひそめる動き（ネガティブ）の指標です。そして目の周囲の眼輪筋の収縮を伴う笑顔が真の笑顔（デュシェンヌ・スマイル）の特徴です。"
+      },
+      {
+        id: 39, lecture: 3,
+        question: "シナプス後電位（EPSP・IPSP）と活動電位の発生に関する説明として、最も適切なものはどれか。",
+        choices: [
+          "1つのEPSPが閾値を超えなくても、複数のEPSPが重なって閾値を超えれば活動電位が生じる。",
+          "抑制性シナプス後電位（IPSP）は、興奮性の入力によって膜電位が一時的に上昇する現象である。",
+          "活動電位は樹状突起の先端で常に発生し、軸索小丘では電位の加算は行われない。",
+          "静止膜電位は常に0 mVに保たれており、興奮性入力が入ると一気に-70 mVまで低下する。"
+        ],
+        explanation: "複数の興奮性入力（EPSP）が重なり、軸索小丘におけるシナプス後電位の総和が閾値（しきい値）を超えると活動電位（action potential）が発生します。"
+      },
+      {
+        id: 40, lecture: 4,
+        question: "国際10-20%法と脳波（EEG）記録装置の説明として、最も適切なものはどれか。",
+        choices: [
+          "電極名のFは前頭、Cは中心、Pは頭頂、Oは後頭、Tは側頭を表す。",
+          "NASIONは後頭部の骨のでっぱり、INIONは鼻の上の凹みを指す基準点である。",
+          "A/D変換器はデジタル信号をアナログ信号に変換するための装置である。",
+          "頭皮上の脳波はそのまま十分な大きさがあるため、増幅器（アンプ）はノイズ除去のみに使う。"
+        ],
+        explanation: "F(frontal), C(central), P(parietal), O(occipital), T(temporal)です。Nasionは鼻の上の凹み、Inionは後頭部の骨の出っぱりで、これらを基準に10%と20%の比率で配置します。"
+      },
+      {
+        id: 41, lecture: 6,
+        question: "脳磁図（MEG）と陽電子放出断層撮像法（PET）の特徴の比較として、最も適切なものはどれか。",
+        choices: [
+          "MEGは微弱な磁場を測るため時間分解能が高いが、体動に非常に弱く装置が高額である。",
+          "MEGは血液の酸素化状態を測定するため、EEGやNIRSと比べて時間分解能が極めて低い。",
+          "PETは放射性物質を使わない非侵襲的な手法であり、騒音がなく体動にも非常に強い。",
+          "PETは時間分解能がミリ秒単位で極めて高いが、神経伝達物質の分布は測定できない。"
+        ],
+        explanation: "MEGは神経活動に伴う微弱な磁場を測るため時間分解能が高く信号源推定の精度も良好ですが、頭が少しでも動くとセンサー位置がずれるため体動に非常に弱いです。PETは放射性トレーサーを用いる侵襲的手法です。"
+      },
+      {
+        id: 42, lecture: 7,
+        question: "心拍変動（HRV）および呼吸性洞性不整脈（RSA）の説明として、最も適切なものはどれか。",
+        choices: [
+          "呼吸に合わせた速い心拍の揺れは、主に反応の速い副交感神経（迷走神経）が作っている。",
+          "息を吸うと心拍が遅くなり（R-R間隔が長く）、吐くと速くなる現象をRSAと呼ぶ。",
+          "交感神経は反応速度が1秒以内と非常に速く、呼吸に合わせた速い揺れに追従できる。",
+          "呼吸の深さや速さは心拍変動に影響しないため、実験で呼吸を記録する必要はない。"
+        ],
+        explanation: "息を吸うと心拍が速く、吐くと遅くなる現象がRSAです。副交感神経（迷走神経）は1秒以内に効くため呼吸の速さについていけますが、交感神経は効くまで5秒以上かかるため追従できません。"
+      },
+      {
+        id: 43, lecture: 7,
+        question: "瞳孔径（pupil diameter）の計測と心理現象の関係について、最も適切なものはどれか。",
+        choices: [
+          "瞳孔は明るさでも大きく変化するため、実験では刺激の明るさを揃える必要がある。",
+          "覚える数字の桁数が増えるなど認知的な負荷が高まると、瞳孔は次第に縮小する。",
+          "瞳孔括約筋は交感神経が支配して散大させ、瞳孔散大筋は副交感神経が縮小させる。",
+          "瞳孔径はアイトラッカーでは測定できず、心電図の電極を目の周囲に貼って計測する。"
+        ],
+        explanation: "Kahneman & Beatty (1966)は認知的負荷（覚える数字の桁数）が増えるほど瞳孔が拡大することを示しました。ただし対光反射（明るさ）の影響が非常に大きいため明度の統制が必須です。"
+      },
+      {
+        id: 44, lecture: 8,
+        question: "感情の調節や扁桃体損傷に関する研究知見として、最も適切なものはどれか。",
+        choices: [
+          "両側側頭葉を切除したサルがヘビを怖がらなくなり何でも口に入れる現象をクリューバー・ビューシー症候群と呼ぶ。",
+          "社交不安症患者への認知行動療法（認知再構成）では、前頭前野の活動が低下することが確認された。",
+          "恐怖を感じない患者SMは、ヘビだけでなく喜びや悲しみなどすべての感情を経験できなかった。",
+          "視覚野を通らずに扁桃体へ届く経路は存在しないため、意識に上らない怖い顔には扁桃体は反応しない。"
+        ],
+        explanation: "両側側頭葉（扁桃体・海馬含む）を切除したサルに見られる一連の変化（恐怖消失・口唇傾向など）をクリューバー・ビューシー症候群と呼びます。"
+      },
+      {
+        id: 45, lecture: 9,
+        question: "認知（視覚MMN）および社会神経科学（second-person neuroscience）に関する記述として、最も適切なものはどれか。",
+        choices: [
+          "同じやりとりでも録画を見たときよりリアルタイムのほうが、右TPJや腹側線条体が強く働いた。",
+          "視覚MMNは、参加者が線の傾きに強く注意を向けて数えているときだけ出現する。",
+          "second-person neuroscienceとは、画面の中の動かない他者を一人で観察する従来の三人称研究のことである。",
+          "2人で自由に踊る脳波研究（Bigand et al., 2025）では、動きのそろい具合はお互いが見えない壁あり条件で強かった。"
+        ],
+        explanation: "Redcay et al. (2010)では、同じ協力ゲームでも録画視聴よりリアルタイムのやりとりの方が、心の推測（右TPJ・右STS）や報酬（腹側線条体）に関わる領域が強く活動しました。"
+      },
+      {
+        id: 46, lecture: 10,
+        question: "睡眠ポリグラフ検査およびレム睡眠と夢に関する説明として、最も適切なものはどれか。",
+        choices: [
+          "睡眠ポリグラフは、脳波（EEG）・眼電図（EOG）・筋電図（EMG）の3指標を組み合わせて睡眠段階を判定する。",
+          "睡眠段階判定の筋電図（EMG）の電極は、通常、腕やふくらはぎではなく肩甲骨に貼る。",
+          "レム睡眠中に起こしたときの夢の報告率は約1割未満で、ノンレム睡眠中が約8割にのぼる。",
+          "レム睡眠中は網膜からの視覚入力が遮断されているため、眼球運動の後に視覚処理のERP（ラムダ様反応）は出ない。"
+        ],
+        explanation: "睡眠段階はEEG（脳波）、EOG（眼電図）、EMG（オトガイ＝あご先の筋電図）の3指標で判定します。Dement & Kleitman (1957)ではレム睡眠中で約8割、ノンレム睡眠中で約7%が夢を報告しました。"
+      },
+      {
+        id: 47, lecture: 10,
+        question: "体内時計（概日リズム）と眠気の仕組みに関する記述として、最も適切なものはどれか。",
+        choices: [
+          "眠気は「起きている時間に応じてたまる恒常性」と「体内時計による概日リズム」の2つで決まる。",
+          "体内時計の中枢は大脳の視床（特に外側膝状体）にあり、光ではなく食事のみでリセットされる。",
+          "夜の強い照明は体内時計を早める（朝型にする）方向に働きかける。",
+          "24か国の大学生の比較調査では、日本の大学生は世界で最も睡眠時間が長かった。"
+        ],
+        explanation: "眠気は恒常性（覚醒時間に応じて蓄積）と概日リズム（視交叉上核を中枢とする約24時間周期）の2つで決まります。夜の光は体内時計を遅らせる（夜型にする）方向に働きます。"
+      },
+      {
+        id: 48, lecture: 11,
+        question: "高次脳機能障害の4大症状と代表的な症例・課題の組み合わせとして、最も適切なものはどれか。",
+        choices: [
+          "「街での買い物課題」では、知能検査が良好な前頭葉損傷患者でも非効率やルール違反などの誤りが多かった。",
+          "患者K.C.は事故後に意味記憶（一般的な知識）が完全に失われたが、自分の過去の出来事（エピソード記憶）は保たれた。",
+          "持続性注意を測るSART課題では、頭部外傷の患者は「3」で押してしまう誤りが健常者より大幅に少なかった。",
+          "フィニアス・ゲージは鉄の棒で小脳のみを損傷し、性格や責任感は保たれたが完全に発話ができなくなった。"
+        ],
+        explanation: "Shallice & Burgess (1991)の「街での買い物課題」は遂行機能障害の代表研究です。一つひとつの用事は簡単でも、自分で段取りを組んで並行して進めることが困難になります。"
+      }
+    ];
+
+    const LECTURES = Array.from({ length: 11 }, (_, i) => i + 1);
+    const STORAGE_KEY = 'neuro_phys_psych_quiz_state_v1';
+
+    // =========================================================
+    // 2. アプリ状態管理
+    // =========================================================
+    let progress = {}; // { [id]: { attempts, correct, streak, weakness, isMarked } }
+    let selectedCount = 12;
+    let selectedLectures = new Set(LECTURES);
+
+    // 現在のクイズセッション状態
+    let session = {
+      active: false,
+      queue: [],          // 出題する問題ID配列
+      currentIndex: 0,
+      wrongIds: [],
+      correctCount: 0,
+      answeredCurrent: false,
+      currentChoices: [], // シャッフル後の選択肢配列
+      timerEnabled: false,
+      timerSeconds: 0,
+      timerInterval: null
+    };
+
+    // デフォルト成績オブジェクト
+    function defaultStat() {
+      return { attempts: 0, correct: 0, streak: 0, weakness: 2, isMarked: false };
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          progress = parsed && typeof parsed === 'object' ? parsed : {};
+        }
+      } catch (e) {
+        progress = {};
+      }
+      // 全48問分が必ず存在するように補完
+      QUESTIONS.forEach(q => {
+        if (!progress[q.id]) progress[q.id] = defaultStat();
+      });
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        // 容量不足等でもUIを止めない
+      }
+    }
+
+    function getStat(id) {
+      if (!progress[id]) progress[id] = defaultStat();
+      return progress[id];
+    }
+
+    // 苦手度バッジのスタイル・ラベル生成
+    function getWeaknessBadgeInfo(stat) {
+      if (stat.attempts === 0 && !stat.isMarked) {
+        return { text: '未回答', cls: 'bg-slate-100 text-slate-600' };
+      }
+      if (stat.isMarked) {
+        return { text: `苦手マーク / 苦手度${stat.weakness}`, cls: 'bg-rose-100 text-rose-700' };
+      }
+      if (stat.weakness >= 4) {
+        return { text: '苦手度 ★★★', cls: 'bg-rose-100 text-rose-700' };
+      }
+      if (stat.weakness === 3) {
+        return { text: '苦手度 ★★', cls: 'bg-amber-100 text-amber-700' };
+      }
+      if (stat.weakness === 2) {
+        return { text: '苦手度 ★', cls: 'bg-indigo-100 text-indigo-700' };
+      }
+      return { text: '習得', cls: 'bg-teal-100 text-teal-700' };
+    }
+
+    function isWeakQuestion(stat) {
+      return stat.weakness >= 3 || stat.isMarked;
+    }
+
+    // =========================================================
+    // 3. UIヘルパー（タブ切替・モーダル・トースト）
+    // =========================================================
+    function switchTab(tabName) {
+      const tabs = ['start', 'quiz', 'analytics', 'list'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.querySelector(`.nav-tab[data-tab="${t}"]`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('nav-tab-active');
+          btn.classList.remove('border-transparent');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('nav-tab-active');
+          btn.classList.add('border-transparent');
+        }
+      });
+
+      if (tabName === 'start') renderStartSummary();
+      if (tabName === 'analytics') renderAnalytics();
+      if (tabName === 'list') renderQuestionList();
+      if (tabName === 'quiz') {
+        if (!session.active && document.getElementById('quiz-result-panel').classList.contains('hidden')) {
+          document.getElementById('quiz-active-panel').classList.add('hidden');
+          document.getElementById('quiz-empty-panel').classList.remove('hidden');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function showConfirmModal(title, message, onConfirm, confirmText = '実行する', danger = false) {
+      const overlay = document.getElementById('modal-overlay');
+      const btnConfirm = document.getElementById('modal-confirm');
+      const btnCancel = document.getElementById('modal-cancel');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      btnConfirm.textContent = confirmText;
+      btnConfirm.className = danger
+        ? 'px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition'
+        : 'px-4 py-2 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition';
+
+      overlay.classList.remove('hidden');
+
+      const cleanup = () => {
+        overlay.classList.add('hidden');
+        btnConfirm.onclick = null;
+        btnCancel.onclick = null;
+      };
+      btnCancel.onclick = cleanup;
+      btnConfirm.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    // =========================================================
+    // 4. スタート画面レンダリング＆出題抽出ロジック
+    // =========================================================
+    function renderLectureCheckboxes() {
+      const container = document.getElementById('lecture-checkboxes');
+      container.innerHTML = '';
+      LECTURES.forEach(lec => {
+        const count = QUESTIONS.filter(q => q.lecture === lec).length;
+        const checked = selectedLectures.has(lec);
+        const label = document.createElement('label');
+        label.className = `flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium cursor-pointer select-none transition ${
+          checked ? 'border-indigo-400 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+        }`;
+        label.innerHTML = `
+          <span class="flex items-center gap-2">
+            <input type="checkbox" value="${lec}" ${checked ? 'checked' : ''} class="lec-cb accent-indigo-600 rounded">
+            第${lec}回
+          </span>
+          <span class="text-[11px] opacity-70">${count}</span>
+        `;
+        const cb = label.querySelector('input');
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedLectures.add(lec);
+          else selectedLectures.delete(lec);
+          label.className = `flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium cursor-pointer select-none transition ${
+            cb.checked ? 'border-indigo-400 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+          }`;
+        });
+        container.appendChild(label);
+      });
+    }
+
+    function renderStartSummary() {
+      let answered = 0;
+      let totalAttempts = 0;
+      let totalCorrect = 0;
+      let weakCount = 0;
+
+      QUESTIONS.forEach(q => {
+        const s = getStat(q.id);
+        if (s.attempts > 0) answered++;
+        totalAttempts += s.attempts;
+        totalCorrect += s.correct;
+        if (isWeakQuestion(s)) weakCount++;
+      });
+
+      document.getElementById('stat-total').textContent = QUESTIONS.length;
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-accuracy').textContent = totalAttempts > 0
+        ? `${Math.round((totalCorrect / totalAttempts) * 100)}%`
+        : '--%';
+      document.getElementById('stat-weak').textContent = weakCount;
+    }
+
+    // 非復元重み付きランダム抽出
+    function weightedSampleWithoutReplacement(items, k, weightFn) {
+      const pool = items.map(item => ({ item, weight: Math.max(0.01, weightFn(item)) }));
+      const selected = [];
+      const target = Math.min(k, pool.length);
+
+      for (let i = 0; i < target; i++) {
+        const sumWeight = pool.reduce((acc, p) => acc + p.weight, 0);
+        let r = Math.random() * sumWeight;
+        let idx = 0;
+        for (let j = 0; j < pool.length; j++) {
+          r -= pool[j].weight;
+          if (r <= 0) {
+            idx = j;
+            break;
+          }
+        }
+        selected.push(pool[idx].item);
+        pool.splice(idx, 1);
+      }
+      return selected;
+    }
+
+    // 配列シャッフル（Fisher-Yates）
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuizQueue(mode, count, lecturesSet) {
+      let candidates = QUESTIONS.filter(q => lecturesSet.has(q.lecture));
+      if (candidates.length === 0) return [];
+
+      if (mode === 'weak-only') {
+        candidates = candidates.filter(q => isWeakQuestion(getStat(q.id)));
+        if (candidates.length === 0) return [];
+        return shuffleArray(candidates).slice(0, count).map(q => q.id);
+      }
+
+      if (mode === 'random') {
+        return shuffleArray(candidates).slice(0, count).map(q => q.id);
+      }
+
+      if (mode === 'unanswered') {
+        // 未回答と正解数が少ない問題を強い重みで優先
+        return weightedSampleWithoutReplacement(candidates, count, q => {
+          const s = getStat(q.id);
+          if (s.attempts === 0) return 100;
+          return Math.max(1, 20 / (s.correct + 1)) * (s.isMarked ? 2.5 : 1);
+        }).map(q => q.id);
+      }
+
+      // 適応型（adaptive）: weight = (weakness + 1)^2 * (isMarked ? 2.5 : 1)
+      return weightedSampleWithoutReplacement(candidates, count, q => {
+        const s = getStat(q.id);
+        return Math.pow(s.weakness + 1, 2) * (s.isMarked ? 2.5 : 1);
+      }).map(q => q.id);
+    }
+
+    // =========================================================
+    // 5. クイズ実行・判定ロジック
+    // =========================================================
+    function startQuizWithIds(ids, useTimer) {
+      if (!ids || ids.length === 0) return;
+
+      stopTimer();
+      session = {
+        active: true,
+        queue: ids,
+        currentIndex: 0,
+        wrongIds: [],
+        correctCount: 0,
+        answeredCurrent: false,
+        currentChoices: [],
+        timerEnabled: useTimer,
+        timerSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('quiz-empty-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+      const timerEl = document.getElementById('quiz-timer');
+      if (useTimer) {
+        timerEl.classList.remove('hidden');
+        updateTimerText();
+        session.timerInterval = setInterval(() => {
+          session.timerSeconds++;
+          updateTimerText();
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+
+      switchTab('quiz');
+      renderCurrentQuestion();
+    }
+
+    function stopTimer() {
+      if (session.timerInterval) {
+        clearInterval(session.timerInterval);
+        session.timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerText() {
+      document.getElementById('quiz-timer').textContent = formatTime(session.timerSeconds);
+    }
+
+    function renderCurrentQuestion() {
+      const qId = session.queue[session.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      const stat = getStat(q.id);
+      session.answeredCurrent = false;
+
+      // 進捗更新
+      const total = session.queue.length;
+      const num = session.currentIndex + 1;
+      document.getElementById('quiz-progress-text').textContent = `Q ${num} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(num / total) * 100}%`;
+      document.getElementById('quiz-lec-badge').textContent = `第${q.lecture}回`;
+
+      const badge = getWeaknessBadgeInfo(stat);
+      const weakBadgeEl = document.getElementById('quiz-weak-badge');
+      weakBadgeEl.textContent = badge.text;
+      weakBadgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.cls}`;
+
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      // 選択肢準備（choices[0]が常に正解）
+      const indexedChoices = q.choices.map((text, idx) => ({ text, isCorrect: idx === 0 }));
+      const shouldShuffle = document.getElementById('opt-shuffle').checked;
+      session.currentChoices = shouldShuffle ? shuffleArray(indexedChoices) : indexedChoices;
+
+      const choicesEl = document.getElementById('quiz-choices');
+      choicesEl.innerHTML = '';
+      session.currentChoices.forEach((choice, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.choiceIndex = i;
+        btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3 group';
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-600 group-hover:text-indigo-700 font-bold text-xs flex items-center justify-center mt-0.5 transition">${i + 1}</span>
+          <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${choice.text}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(i));
+        choicesEl.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      updateMarkButton(stat.isMarked);
+    }
+
+    function updateMarkButton(isMarked) {
+      const btn = document.getElementById('btn-toggle-mark');
+      const icon = document.getElementById('mark-icon');
+      const text = document.getElementById('mark-text');
+      if (isMarked) {
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-100 text-amber-800 transition flex items-center gap-1.5';
+        icon.textContent = '★';
+        text.textContent = '苦手マーク済み（解除）';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5';
+        icon.textContent = '☆';
+        text.textContent = '苦手としてマーク';
+      }
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (session.answeredCurrent) return;
+      session.answeredCurrent = true;
+
+      const qId = session.queue[session.currentIndex];
+      const q = QUESTIONS.find(item => item.id === qId);
+      const stat = getStat(q.id);
+      const chosen = session.currentChoices[selectedIndex];
+      const isCorrect = chosen.isCorrect;
+
+      // 苦手度・履歴更新
+      stat.attempts += 1;
+      if (isCorrect) {
+        stat.correct += 1;
+        stat.streak += 1;
+        stat.weakness = Math.max(0, stat.weakness - 1);
+        session.correctCount += 1;
+      } else {
+        stat.streak = 0;
+        stat.weakness = Math.min(5, stat.weakness + 2);
+        session.wrongIds.push(q.id);
+      }
+      saveProgress();
+
+      // バッジを最新化
+      const badge = getWeaknessBadgeInfo(stat);
+      const weakBadgeEl = document.getElementById('quiz-weak-badge');
+      weakBadgeEl.textContent = badge.text;
+      weakBadgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.cls}`;
+
+      // ボタンの色付け
+      const buttons = document.querySelectorAll('.choice-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const c = session.currentChoices[idx];
+        const numSpan = btn.querySelector('span:first-child');
+        if (c.isCorrect) {
+          btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-teal-500 bg-teal-50 flex items-start gap-3';
+          numSpan.className = 'shrink-0 w-7 h-7 rounded-lg bg-teal-500 text-white font-bold text-xs flex items-center justify-center mt-0.5';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-start gap-3';
+          numSpan.className = 'shrink-0 w-7 h-7 rounded-lg bg-rose-500 text-white font-bold text-xs flex items-center justify-center mt-0.5';
+        } else {
+          btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-slate-100 bg-slate-50 opacity-60 flex items-start gap-3';
+        }
+      });
+
+      // フィードバック表示
+      const fb = document.getElementById('quiz-feedback');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      if (isCorrect) {
+        fb.className = 'rounded-xl p-4 sm:p-5 border border-teal-200 bg-teal-50/70 space-y-3 fade-in';
+        fbIcon.textContent = '○';
+        fbIcon.className = 'text-lg font-bold text-teal-700';
+        fbTitle.textContent = '正解！';
+        fbTitle.className = 'text-sm sm:text-base font-bold text-teal-800';
+      } else {
+        fb.className = 'rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50/70 space-y-3 fade-in';
+        fbIcon.textContent = '×';
+        fbIcon.className = 'text-lg font-bold text-rose-700';
+        fbTitle.textContent = '不正解… 正解は緑色の選択肢です';
+        fbTitle.className = 'text-sm sm:text-base font-bold text-rose-800';
+      }
+      document.getElementById('feedback-explanation').textContent = q.explanation;
+
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.textContent = session.currentIndex + 1 < session.queue.length ? '次の問題へ' : '結果を見る';
+      fb.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (!session.active) return;
+      if (session.currentIndex + 1 < session.queue.length) {
+        session.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      session.active = false;
+      stopTimer();
+
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+      const total = session.queue.length;
+      const pct = Math.round((session.correctCount / total) * 100);
+      document.getElementById('result-accuracy').textContent = `${pct}%`;
+      document.getElementById('result-score').textContent = `${session.correctCount} / ${total} 問正解`;
+
+      const timeEl = document.getElementById('result-time');
+      if (session.timerEnabled) {
+        timeEl.textContent = `所要時間：${formatTime(session.timerSeconds)}`;
+        timeEl.classList.remove('hidden');
+      } else {
+        timeEl.classList.add('hidden');
+      }
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const wrongWrapper = document.getElementById('result-wrong-list-wrapper');
+      const wrongList = document.getElementById('result-wrong-list');
+
+      if (session.wrongIds.length > 0) {
+        retryBtn.classList.remove('hidden');
+        wrongWrapper.classList.remove('hidden');
+        wrongList.innerHTML = '';
+        session.wrongIds.forEach(id => {
+          const q = QUESTIONS.find(item => item.id === id);
+          const div = document.createElement('div');
+          div.className = 'p-4 sm:p-5 space-y-1.5';
+          div.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-700">第${q.lecture}回</span>
+              <span class="text-xs text-slate-400">Q${q.id}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-800">${q.question}</p>
+            <p class="text-xs sm:text-sm text-teal-700 font-medium">正解：${q.choices[0]}</p>
+            <p class="text-xs text-slate-500 leading-relaxed">${q.explanation}</p>
+          `;
+          wrongList.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add('hidden');
+        wrongWrapper.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // 6. 分析・ダッシュボード画面レンダリング
+    // =========================================================
+    function renderAnalytics() {
+      const container = document.getElementById('analytics-list');
+      container.innerHTML = '';
+
+      LECTURES.forEach(lec => {
+        const qs = QUESTIONS.filter(q => q.lecture === lec);
+        let answered = 0;
+        let attempts = 0;
+        let correct = 0;
+        let weak = 0;
+
+        qs.forEach(q => {
+          const s = getStat(q.id);
+          if (s.attempts > 0) answered++;
+          attempts += s.attempts;
+          correct += s.correct;
+          if (isWeakQuestion(s)) weak++;
+        });
+
+        const acc = attempts > 0 ? Math.round((correct / attempts) * 100) : null;
+        const barColor = acc === null ? 'bg-slate-200' : acc >= 80 ? 'bg-teal-500' : acc >= 50 ? 'bg-indigo-500' : 'bg-amber-500';
+
+        const row = document.createElement('div');
+        row.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 hover:bg-slate-50/70 transition';
+        row.innerHTML = `
+          <div class="w-24 shrink-0">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">第${lec}回</span>
+            <p class="text-[11px] text-slate-400 mt-1">全${qs.length}問</p>
+          </div>
+          <div class="flex-1 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-700">正答率：${acc === null ? '--' : acc + '%'}</span>
+              <span class="text-slate-500">回答済 ${answered}/${qs.length} ・ 苦手 <span class="font-bold ${weak > 0 ? 'text-amber-600' : 'text-slate-400'}">${weak}</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-300" style="width: ${acc === null ? 0 : acc}%;"></div>
+            </div>
+          </div>
+          <div class="shrink-0">
+            <button type="button" data-review-lec="${lec}" class="w-full sm:w-auto px-4 py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-700 text-xs font-bold transition">
+              この回だけ復習
+            </button>
+          </div>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          const ids = shuffleArray(qs).map(q => q.id);
+          startQuizWithIds(ids, document.getElementById('opt-timer').checked);
+        });
+        container.appendChild(row);
+      });
+    }
+
+    // =========================================================
+    // 7. 問題一覧（48問管理）画面レンダリング
+    // =========================================================
+    function initListLectureFilter() {
+      const sel = document.getElementById('list-filter-lec');
+      LECTURES.forEach(lec => {
+        const opt = document.createElement('option');
+        opt.value = lec;
+        opt.textContent = `第${lec}回`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderQuestionList() {
+      const query = document.getElementById('list-search').value.trim().toLowerCase();
+      const lecFilter = document.getElementById('list-filter-lec').value;
+      const statusFilter = document.getElementById('list-filter-status').value;
+
+      const filtered = QUESTIONS.filter(q => {
+        if (lecFilter !== 'all' && q.lecture !== Number(lecFilter)) return false;
+        const s = getStat(q.id);
+        if (statusFilter === 'weak' && !isWeakQuestion(s)) return false;
+        if (statusFilter === 'mastered' && !(s.attempts > 0 && s.weakness <= 1 && !s.isMarked)) return false;
+        if (statusFilter === 'unanswered' && s.attempts > 0) return false;
+        if (query) {
+          const hay = `${q.question} ${q.choices.join(' ')} ${q.explanation}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('list-count-info').textContent = `${filtered.length} / ${QUESTIONS.length} 問を表示中`;
+      const container = document.getElementById('question-list-container');
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-8 border border-slate-200 text-center text-sm text-slate-500">条件に一致する問題がありません。</div>';
+        return;
+      }
+
+      filtered.forEach(q => {
+        const s = getStat(q.id);
+        const badge = getWeaknessBadgeInfo(s);
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-2.5';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-400">Q${q.id}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-700">第${q.lecture}回</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badge.cls}">${badge.text}</span>
+              <span class="text-[11px] text-slate-500">正答 ${s.correct} / ${s.attempts}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="mark" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${
+                s.isMarked ? 'border-amber-300 bg-amber-100 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+              }">${s.isMarked ? '★ マーク解除' : '☆ 苦手マーク'}</button>
+              <button type="button" data-action="reset" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-500 hover:text-rose-600 hover:border-rose-200 transition">リセット</button>
+            </div>
+          </div>
+          <p class="text-sm font-bold text-slate-800 leading-relaxed">${q.question}</p>
+          <p class="text-xs text-teal-700 font-medium">正解：${q.choices[0]}</p>
+        `;
+
+        card.querySelector('[data-action="mark"]').addEventListener('click', () => {
+          s.isMarked = !s.isMarked;
+          saveProgress();
+          renderQuestionList();
+          showToast(s.isMarked ? `Q${q.id} を苦手マークしました` : `Q${q.id} の苦手マークを解除しました`);
+        });
+        card.querySelector('[data-action="reset"]').addEventListener('click', () => {
+          progress[q.id] = defaultStat();
+          saveProgress();
+          renderQuestionList();
+          showToast(`Q${q.id} の履歴をリセットしました`);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 8. イベント登録・初期化
+    // =========================================================
+    function initEvents() {
+      // タブ切替
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // モード選択カードの強調表示
+      document.querySelectorAll('input[name="quiz-mode"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          document.querySelectorAll('#mode-options label').forEach(lbl => {
+            lbl.className = 'relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 cursor-pointer transition';
+          });
+          radio.closest('label').className = 'relative flex items-start gap-3 p-3.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/50 cursor-pointer transition';
+        });
+      });
+
+      // 出題数ボタン
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCount = Number(btn.dataset.count);
+          document.querySelectorAll('.count-btn').forEach(b => {
+            b.className = 'count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-slate-200 text-slate-700 hover:border-slate-300 transition';
+          });
+          btn.className = 'count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition';
+        });
+      });
+
+      // 回全選択・解除
+      document.getElementById('btn-select-all-lec').addEventListener('click', () => {
+        selectedLectures = new Set(LECTURES);
+        renderLectureCheckboxes();
+      });
+      document.getElementById('btn-clear-all-lec').addEventListener('click', () => {
+        selectedLectures.clear();
+        renderLectureCheckboxes();
+      });
+
+      // クイズ開始
+      document.getElementById('btn-start-quiz').addEventListener('click', () => {
+        const err = document.getElementById('start-error');
+        err.classList.add('hidden');
+        if (selectedLectures.size === 0) {
+          err.textContent = '出題範囲を少なくとも1つ選択してください。';
+          err.classList.remove('hidden');
+          return;
+        }
+        const mode = document.querySelector('input[name="quiz-mode"]:checked').value;
+        const ids = buildQuizQueue(mode, selectedCount, selectedLectures);
+        if (ids.length === 0) {
+          err.textContent = mode === 'weak-only'
+            ? '選択範囲に「苦手（★3以上またはマーク済み）」の問題がありません。別のモードをお試しください。'
+            : '対象となる問題がありません。';
+          err.classList.remove('hidden');
+          return;
+        }
+        startQuizWithIds(ids, document.getElementById('opt-timer').checked);
+      });
+
+      // クイズ画面ボタン
+      document.getElementById('btn-next-question').addEventListener('click', nextQuestion);
+      document.getElementById('btn-quit-quiz').addEventListener('click', () => {
+        showConfirmModal('クイズを中断', '現在のセッションを中断してスタート画面に戻りますか？（回答済みの履歴は保存されています）', () => {
+          session.active = false;
+          stopTimer();
+          switchTab('start');
+        }, '中断する');
+      });
+      document.getElementById('btn-toggle-mark').addEventListener('click', () => {
+        const qId = session.queue[session.currentIndex];
+        const s = getStat(qId);
+        s.isMarked = !s.isMarked;
+        saveProgress();
+        updateMarkButton(s.isMarked);
+        const badge = getWeaknessBadgeInfo(s);
+        const weakBadgeEl = document.getElementById('quiz-weak-badge');
+        weakBadgeEl.textContent = badge.text;
+        weakBadgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.cls}`;
+      });
+
+      // 結果画面ボタン
+      document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+        if (session.wrongIds.length > 0) {
+          startQuizWithIds(shuffleArray(session.wrongIds), session.timerEnabled);
+        }
+      });
+      document.getElementById('btn-back-start').addEventListener('click', () => switchTab('start'));
+      document.getElementById('btn-go-start').addEventListener('click', () => switchTab('start'));
+
+      // 一覧画面フィルタ
+      document.getElementById('list-search').addEventListener('input', renderQuestionList);
+      document.getElementById('list-filter-lec').addEventListener('change', renderQuestionList);
+      document.getElementById('list-filter-status').addEventListener('change', renderQuestionList);
+
+      // エクスポート
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `neuro_psych_progress_${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('学習履歴をJSON形式で保存しました');
+        } catch (e) {
+          showToast('エクスポートに失敗しました');
+        }
+      });
+
+      // インポート
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (!imported || typeof imported !== 'object') throw new Error('Invalid');
+            QUESTIONS.forEach(q => {
+              if (imported[q.id] && typeof imported[q.id] === 'object') {
+                progress[q.id] = {
+                  attempts: Number(imported[q.id].attempts) || 0,
+                  correct: Number(imported[q.id].correct) || 0,
+                  streak: Number(imported[q.id].streak) || 0,
+                  weakness: Math.min(5, Math.max(0, Number(imported[q.id].weakness ?? 2))),
+                  isMarked: Boolean(imported[q.id].isMarked)
+                };
+              }
+            });
+            saveProgress();
+            renderQuestionList();
+            showToast('学習履歴を読み込みました');
+          } catch (err) {
+            showToast('JSONファイルの形式が正しくありません');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // 全履歴リセット
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        showConfirmModal('学習履歴のリセット', '全48問の正答履歴・苦手度・苦手マークをすべて初期状態に戻します。よろしいですか？', () => {
+          progress = {};
+          QUESTIONS.forEach(q => { progress[q.id] = defaultStat(); });
+          saveProgress();
+          renderQuestionList();
+          showToast('すべての学習履歴をリセットしました');
+        }, 'リセットする', true);
+      });
+
+      // キーボードショートカット（1〜4キーで選択、Enterで次へ）
+      document.addEventListener('keydown', e => {
+        const quizVisible = !document.getElementById('view-quiz').classList.contains('hidden');
+        const activeVisible = !document.getElementById('quiz-active-panel').classList.contains('hidden');
+        if (!quizVisible || !activeVisible || !session.active) return;
+
+        if (!session.answeredCurrent && ['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (idx >= 0 && idx < session.currentChoices.length) {
+            handleAnswer(idx);
+          }
+        } else if (session.answeredCurrent && e.key === 'Enter') {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+    }
+
+    // 起動
+    loadProgress();
+    renderLectureCheckboxes();
+    initListLectureFilter();
+    initEvents();
+    switchTab('start');
+  </script>
+</body>
+</html>
